@@ -1,0 +1,39 @@
+# Dependencies & build output
+node_modules/
+dist/
+releases/
+out/
+*.blockmap
+*.exe
+
+# Secrets & local config (NEVER commit)
+.env
+.env.*
+ws-config.json
+secrets.bin
+bootstrap.json
+*.key
+*.pem
+*credentials*.json
+
+# Local user data, backups & legacy archives
+*.wsproj
+backups/
+legacy-archive/
+fonts/
+userData/
+*.log
+*.tmp
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+scratch/
+temp.js
+
+# Local AI agent skills (keep locally, do not upload)
+.agents/
+skills-lock.json

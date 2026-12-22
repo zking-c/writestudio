@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-motion="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-src https://www.photopea.com; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>WriteStudio</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="sidebar-open">
+<div id="app">
+  <div id="bg-pattern" class="grid-none" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <span class="brand">WriteStudio</span>
+    <span id="topbar-doc-title" aria-live="polite"></span>
+    <div class="v-sep"></div>
+    <nav id="menubar" aria-label="Hauptmenü" data-i18n-aria="menu.label">
+      <div class="dropdown">
+        <button type="button" class="menu-btn" data-menu-toggle="file" data-i18n="menu.file">Datei</button>
+        <div class="dropdown-menu mega-menu">
+          <div class="mega-head">
+            <button type="button" class="btn primary sm" data-action="new-doc" data-i18n="action.newDoc">Neues Dokument</button>
+            <button type="button" class="btn sm" data-action="save-all" data-i18n="action.save">Speichern</button>
+          </div>
+          <div class="mega-grid">
+            <div>
+              <div class="mega-col-title" data-i18n="file.import">Importieren</div>
+              <button type="button" class="dropdown-item" data-action="import-txt" data-i18n="file.importTxt">Text (.txt)</button>
+              <button type="button" class="dropdown-item" data-action="import-md" data-i18n="file.importMd">Markdown (.md)</button>
+              <button type="button" class="dropdown-item" data-action="import-html" data-i18n="file.importHtml">HTML (.html)</button>
+              <button type="button" class="dropdown-item" data-action="import-csv" data-i18n="file.importCsv">CSV (.csv / .tsv)</button>
+              <button type="button" class="dropdown-item" data-action="import-json" data-i18n="file.importJson">Backup (.json)</button>
+            </div>
+            <div>
+              <div class="mega-col-title" data-i18n="file.export">Exportieren</div>
+              <button type="button" class="dropdown-item" data-action="export-pdf" data-i18n="file.exportPdf">PDF (.pdf)</button>
+              <button type="button" class="dropdown-item" data-action="export-docx" data-i18n="file.exportDoc">Word (.doc)</button>
+              <button type="button" class="dropdown-item" data-action="export-html" data-i18n="file.exportHtml">HTML (.html)</button>
+              <button type="button" class="dropdown-item" data-action="export-md" data-i18n="file.exportMd">Markdown (.md)</button>
+              <button type="button" class="dropdown-item" data-action="export-txt" data-i18n="file.exportTxt">Text (.txt)</button>
+              <button type="button" class="dropdown-item" data-action="export-csv" data-i18n="file.exportCsv">CSV (.csv)</button>
+              <button type="button" class="dropdown-item" data-action="export-png" data-i18n="file.exportPng">Whiteboard (.png)</button>
+              <button type="button" class="dropdown-item" data-action="export-json" data-i18n="file.exportJson">Backup (.json)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button type="button" class="menu-btn" data-menu-toggle="edit" data-i18n="menu.edit">Bearbeiten</button>
+        <div class="dropdown-menu">
+          <button type="button" class="dropdown-item" data-action="cmd-undo"><span data-i18n="action.undo">Rückgängig</span> <span class="kbd">Ctrl+Z</span></button>
+          <button type="button" class="dropdown-item" data-action="cmd-redo"><span data-i18n="action.redo">Wiederholen</span> <span class="kbd">Ctrl+Y</span></button>
+          <div class="dropdown-sep"></div>
+          <button type="button" class="dropdown-item" data-action="cmd-select-all" data-i18n="action.selectAll">Alles auswählen</button>
+          <button type="button" class="dropdown-item" data-action="find"><span data-i18n="find.title">Suchen und Ersetzen</span> <span class="kbd">Ctrl+F</span></button>
+        </div>
+      </div>
+
+      <div class="dropdown" id="insert-menu">
+        <button type="button" class="menu-btn" data-menu-toggle="insert" data-i18n="menu.insert">Einfügen</button>
+        <div class="dropdown-menu">
+          <button type="button" class="dropdown-item" data-action="insert-table" data-i18n="insert.table">Tabelle</button>
+          <button type="button" class="dropdown-item" data-action="insert-hr" data-i18n="insert.hr">Trennlinie</button>
+          <button type="button" class="dropdown-item" data-action="insert-code" data-i18n="insert.code">Codeblock</button>
+          <button type="button" class="dropdown-item" data-action="insert-quote" data-i18n="insert.quote">Zitat</button>
+          <button type="button" class="dropdown-item" data-action="insert-local-img" data-i18n="insert.localImg">Lokales Bild</button>
+          <button type="button" class="dropdown-item" data-action="insert-url-img" data-i18n="insert.urlImg">Bild per URL</button>
+          <div class="dropdown-sep"></div>
+          <button type="button" class="dropdown-item" data-action="insert-date" data-i18n="insert.date">Heutiges Datum</button>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button type="button" class="menu-btn" data-menu-toggle="view" data-i18n="menu.view">Ansicht</button>
+        <div class="dropdown-menu">
+          <button type="button" class="dropdown-item" data-action="focus-mode"><span data-i18n="action.focus">Fokusmodus</span> <span class="kbd">Ctrl+Shift+F</span></button>
+          <button type="button" class="dropdown-item" data-action="toggle-sidebar" data-i18n="action.sidebar">Seitenleiste</button>
+          <button type="button" class="dropdown-item" data-action="toggle-split" data-i18n="action.split">Geteilte Ansicht</button>
+          <div class="dropdown-sep"></div>
+          <button type="button" class="dropdown-item" data-action="bg-picker" data-i18n="action.bgPattern">Hintergrundmuster</button>
+          <button type="button" class="dropdown-item" data-action="word-goal" data-i18n="action.wordGoal">Wortziel</button>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button type="button" class="menu-btn" data-menu-toggle="help" data-i18n="menu.help">Hilfe</button>
+        <div class="dropdown-menu">
+          <button type="button" class="dropdown-item" data-action="command-palette"><span data-i18n="action.commands">Befehle</span> <span class="kbd">Ctrl+K</span></button>
+          <button type="button" class="dropdown-item" data-action="doc-search"><span data-i18n="action.searchDocs">Dokument suchen</span> <span class="kbd">Ctrl+P</span></button>
+          <div class="dropdown-sep"></div>
+          <button type="button" class="dropdown-item" data-action="shortcuts" data-i18n="action.shortcuts">Tastenkürzel</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <button type="button" class="icon-btn" id="btn-search" data-action="doc-search" title="Dokument suchen (Ctrl+P)" data-i18n-title="action.searchDocs" aria-label="Dokument suchen" data-i18n-aria="action.searchDocs"></button>
+    <button type="button" class="icon-btn" id="btn-palette" data-action="command-palette" title="Befehle (Ctrl+K)" data-i18n-title="action.commands" aria-label="Befehle" data-i18n-aria="action.commands"></button>
+    <button type="button" class="icon-btn" id="btn-focus" data-action="focus-mode" title="Fokusmodus (Ctrl+Shift+F)" data-i18n-title="action.focus" aria-label="Fokusmodus" data-i18n-aria="action.focus"></button>
+    <button type="button" class="icon-btn" id="btn-theme" data-action="toggle-theme" title="Theme wechseln" data-i18n-title="action.themeToggle" aria-label="Theme wechseln" data-i18n-aria="action.themeToggle"></button>
+    <button type="button" class="icon-btn" id="btn-settings" data-action="settings" title="Einstellungen" data-i18n-title="action.settings" aria-label="Einstellungen" data-i18n-aria="action.settings"></button>
+    <button type="button" class="icon-btn" id="btn-save" data-action="save-all" title="Speichern (Ctrl+S)" data-i18n-title="action.save" aria-label="Speichern" data-i18n-aria="action.save"></button>
+    <button type="button" class="icon-btn" id="btn-sidebar" data-action="toggle-sidebar" title="Seitenleiste" data-i18n-title="action.sidebar" aria-label="Seitenleiste" data-i18n-aria="action.sidebar"></button>
+  </header>
+
+  <button type="button" id="exit-focus-btn" class="btn primary sm" data-action="focus-mode" data-i18n="action.exitFocus">Fokus beenden (Esc)</button>
+
+  <div id="workspace">
+    <aside id="sidebar" aria-label="Dokumente" data-i18n-aria="sidebar.docs">
+      <div class="sidebar-head">
+        <span class="sidebar-head-title" data-i18n="sidebar.docs">Dokumente</span>
+        <div class="sidebar-head-actions">
+          <button type="button" class="icon-btn sm" id="btn-new-folder" data-action="new-folder" title="Neuer Ordner" data-i18n-title="action.newFolder" aria-label="Neuer Ordner" data-i18n-aria="action.newFolder"></button>
+          <button type="button" class="icon-btn sm" id="btn-new-doc" data-action="new-doc" title="Neues Dokument" data-i18n-title="action.newDoc" aria-label="Neues Dokument" data-i18n-aria="action.newDoc"></button>
+        </div>
+      </div>
+      <div class="sidebar-search-wrap">
+        <input id="sidebar-filter" class="sidebar-search" type="search" placeholder="Dokumente filtern…" data-i18n-placeholder="sidebar.filter" aria-label="Dokumente filtern" data-i18n-aria="sidebar.filter" autocomplete="off">
+      </div>
+      <div id="doc-list"></div>
+      <div class="resize-handle resize-right" data-resize="sidebar" title="Breite ändern (Doppelklick: Standard)" data-i18n-title="action.resizeWidth"></div>
+      <div class="sidebar-foot">
+        <div class="dropdown dropup" id="new-item-dropdown">
+          <button type="button" class="btn new-launch sm" id="btn-sidebar-new" data-menu-toggle="new-item">
+            <span id="sidebar-new-icon"></span>
+            <span data-i18n="sidebar.new">Neu</span>
+          </button>
+          <div class="dropdown-menu new-popover" id="new-item-menu"></div>
+        </div>
+        <button type="button" class="btn ai-launch sm" data-action="toggle-ai" id="btn-open-ai">
+          <span id="ai-launch-icon"></span>
+          <span data-i18n="sidebar.ai">AI-Assistent</span>
+        </button>
+        <button type="button" class="btn ghost sm" data-action="open-photopea" id="btn-open-photopea">
+          <span id="photopea-launch-icon"></span>
+          <span data-i18n="sidebar.photopea">Photopea</span>
+        </button>
+      </div>
+    </aside>
+
+    <div id="center">
+      <main id="main-pane">
+        <div id="tabs-bar" role="tablist">
+          <button type="button" id="tab-add" class="tab-add" data-action="new-doc" title="Neues Dokument" data-i18n-title="action.newDoc" aria-label="Neues Dokument" data-i18n-aria="action.newDoc"></button>
+        </div>
+
+        <div id="empty-state">
+          <div class="empty-badge" id="empty-icon"></div>
+          <h2 data-i18n="empty.title">Bereit zum Schreiben</h2>
+          <p data-i18n="empty.body">Wähle ein Dokument in der Seitenleiste oder starte neu.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn primary" data-action="new-doc" data-i18n="action.newDoc">Neues Dokument</button>
+          </div>
+        </div>
+
+        <div id="toolbar"></div>
+
+        <div id="panels">
+          <section id="text-panel" class="panel" aria-label="Text" data-i18n-aria="type.text">
+            <div id="editor-layout">
+              <div id="editor-wrap">
+                <div id="editor-page">
+                  <input id="doc-title-input" type="text" placeholder="Ohne Titel" data-i18n-placeholder="editor.untitled" aria-label="Dokumenttitel" data-i18n-aria="editor.docTitleAria" autocomplete="off">
+                  <div id="editor" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Dokumenttext" data-i18n-aria="editor.docBodyAria" data-placeholder="Schreib los…" data-i18n-placeholder="editor.placeholder"></div>
+                </div>
+              </div>
+              <aside id="outline-panel" aria-label="Gliederung" data-i18n-aria="editor.outline">
+                <div class="resize-handle resize-left" data-resize="outline" title="Breite ändern (Doppelklick: Standard)" data-i18n-title="action.resizeWidth"></div>
+                <div class="outline-title" data-i18n="editor.outline">Gliederung</div>
+                <div id="outline-content"></div>
+              </aside>
+            </div>
+            <div id="find-bar" role="search">
+              <div class="find-head">
+                <span data-i18n="find.title">Suchen und Ersetzen</span>
+                <span class="find-count" id="find-count">0</span>
+                <button type="button" class="row-btn" id="find-close" aria-label="Schließen" data-i18n-aria="action.close">×</button>
+              </div>
+              <input id="find-input" class="input" type="text" placeholder="Suchbegriff" data-i18n-placeholder="find.search">
+              <input id="replace-input" class="input" type="text" placeholder="Ersetzen durch" data-i18n-placeholder="find.replace">
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn sm" id="find-next" style="flex:1" data-i18n="find.next">Weiter</button>
+                <button type="button" class="btn primary sm" id="find-replace" style="flex:1" data-i18n="find.replaceAll">Alle ersetzen</button>
+              </div>
+            </div>
+            <div id="word-progress"><div id="word-progress-bar"></div></div>
+          </section>
+
+          <section id="table-panel" class="panel" aria-label="Tabelle" data-i18n-aria="type.table">
+            <div class="table-wrap"><table id="data-table"></table></div>
+          </section>
+
+          <section id="storyboard-panel" class="panel" aria-label="Storyboard" data-i18n-aria="type.storyboard">
+            <div id="storyboard-grid"></div>
+          </section>
+
+          <section id="notes-panel" class="panel" aria-label="Notizen" data-i18n-aria="typePlural.notes">
+            <div id="notes-grid"></div>
+          </section>
+
+          <section id="kanban-panel" class="panel" aria-label="Kanban" data-i18n-aria="type.kanban">
+            <div id="kanban-board"></div>
+          </section>
+
+          <section id="mindmap-panel" class="panel" aria-label="Mindmap" data-i18n-aria="type.mindmap">
+            <canvas id="mindmap-canvas"></canvas>
+          </section>
+
+          <section id="whiteboard-panel" class="panel" aria-label="Whiteboard" data-i18n-aria="type.whiteboard">
+            <canvas id="wb-canvas"></canvas>
+          </section>
+
+          <section id="aichat-panel" class="panel" aria-label="AI-Chat" data-i18n-aria="type.aichat"></section>
+
+          <section id="photopea-panel" class="panel" aria-label="Photopea" data-i18n-aria="sidebar.photopea">
+            <div class="photopea-bar">
+              <button type="button" class="btn sm" data-action="close-photopea" data-i18n="action.back">Zurück</button>
+              <span style="font-size:12px;color:var(--text-muted)" data-i18n="photopea.label">Photopea (Externer Web-Dienst)</span>
+              <button type="button" class="btn sm" data-action="reload-photopea" data-i18n="action.reload">Neu laden</button>
+            </div>
+            <iframe id="photopea-iframe" src="about:blank" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups allow-forms" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+          </section>
+        </div>
+
+        <footer id="statusbar">
+          <span id="save-dot" title="Speicherstatus" data-i18n-title="status.dotTitle"></span>
+          <span id="status-doc"></span>
+          <div class="spacer"></div>
+          <span id="status-words"></span>
+          <span id="status-save" data-i18n="status.idle">Bereit</span>
+        </footer>
+      </main>
+
+      <aside id="split-pane" aria-label="Referenzansicht" data-i18n-aria="editor.splitPaneAria">
+        <div class="resize-handle resize-left" data-resize="split" title="Breite ändern (Doppelklick: Standard)" data-i18n-title="action.resizeWidth"></div>
+        <div class="split-head">
+          <select id="split-doc-select" class="tb-select" style="flex:1"></select>
+          <button type="button" class="icon-btn sm" data-action="toggle-split" aria-label="Geteilte Ansicht schließen" data-i18n-aria="action.closeSplit" id="split-close-btn"></button>
+        </div>
+        <div id="split-body"></div>
+      </aside>
+    </div>
+
+    <aside id="ai-sidebar" class="hidden" aria-label="AI-Assistent" data-i18n-aria="ai.title">
+      <div class="resize-handle resize-left" data-resize="ai" title="Breite ändern (Doppelklick: Standard)" data-i18n-title="action.resizeWidth"></div>
+      <div class="ai-side-head">
+        <span data-i18n="ai.title">AI-Assistent</span>
+        <div style="display:flex;gap:2px">
+          <button type="button" class="icon-btn sm" id="btn-ai-clear" title="Chat leeren" data-i18n-title="ai.clearChat" aria-label="Chat leeren" data-i18n-aria="ai.clearChat"></button>
+          <button type="button" class="icon-btn sm" id="btn-ai-close" data-action="toggle-ai" title="Schließen" data-i18n-title="action.close" aria-label="Schließen" data-i18n-aria="action.close"></button>
+        </div>
+      </div>
+      <div id="ai-sidebar-body" class="chat-shell"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="quick-actions" role="menu"></div>
+
+<div id="palette-overlay" class="overlay top">
+  <div class="palette-box">
+    <input id="palette-input" class="palette-input" type="text" placeholder="Befehl oder Aktion suchen" data-i18n-placeholder="palette.placeholder">
+    <div id="palette-results" class="palette-results"></div>
+  </div>
+</div>
+
+<div id="search-overlay" class="overlay top">
+  <div class="palette-box">
+    <input id="search-input" class="palette-input" type="text" placeholder="Dokument durchsuchen" data-i18n-placeholder="search.placeholder">
+    <div id="search-results" class="palette-results"></div>
+  </div>
+</div>
+
+<div id="modal-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="modal-title"></span>
+      <button type="button" class="row-btn" id="modal-x" aria-label="Schließen" data-i18n-aria="action.close">×</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+    <div class="modal-foot" id="modal-foot">
+      <button type="button" class="btn" id="modal-cancel" data-i18n="action.cancel">Abbrechen</button>
+      <button type="button" class="btn primary" id="modal-ok" data-i18n="settings.save">Speichern</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="mm-tooltip" class="mm-tooltip"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

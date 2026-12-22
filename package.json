@@ -1,0 +1,40 @@
+{
+  "name": "writestudio",
+  "version": "1.0.0",
+  "description": "Local-first Electron studio for story writing, planning, and notes",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.*",
+    "check": "node --check main.js && node --check preload.js && node --check src/main/storage.js && node --check src/main/secrets.js && node --check src/main/ai.js && node --check src/main/backup.js && node --check src/main/sync.js && node --check src/main/fonts.js && node --check src/main/export.js && node --check src/main/ipc.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "commonjs",
+  "build": {
+    "appId": "com.writestudio.app",
+    "productName": "WriteStudio",
+    "directories": {
+      "output": "releases"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^41.2.1",
+    "electron-builder": "^26.8.1"
+  }
+}

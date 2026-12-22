@@ -1,0 +1,116 @@
+/* src/renderer/css/tokens.css
+ * WriteStudio — Crisp neutral graphite dark & clean light palette + snappy macOS motion tokens.
+ */
+:root {
+  /* Typography */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable Text', 'Inter', system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Inter', system-ui, sans-serif;
+  --font-editor: 'New York', 'Iowan Old Style', 'Palatino Linotype', 'Georgia', serif;
+  --font-mono: 'SF Mono', 'Cascadia Code', 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Concentric radii */
+  --radius-xs: 5px;
+  --radius-sm: 7px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 15px;
+  --radius-pill: 999px;
+
+  /* Chrome geometry */
+  --topbar-h: 42px;
+  --sidebar-w: 244px;
+  --ai-w: 344px;
+  --chrome-gap: 8px;
+
+  /* Crisp macOS motion tokens (fast, subtle, never bouncy) */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --dur-fast: 110ms;
+  --dur-menu: 160ms;
+  --dur-menu-close: 100ms;
+  --dur-panel: 240ms;
+
+  /* Single calm monochrome accent (overridden per theme below) */
+  --accent: #f5f5f7;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.10);
+  --accent-border: rgba(255, 255, 255, 0.22);
+  --accent-ring: rgba(255, 255, 255, 0.36);
+  --on-accent: #0f0f11;
+  --accent-ink: var(--on-accent);
+  --green: #38b778;
+  --red: #e05a5a;
+  --info: #8b9bb8;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-app: #0f0f11;
+  --bg-canvas: #121215;
+  --bg-chrome: rgba(22, 22, 26, 0.9);
+  --bg-surface: rgba(25, 25, 30, 0.96);
+  --bg-elevated: rgba(34, 34, 40, 0.92);
+  --bg-card: #1b1b20;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(255, 255, 255, 0.1);
+  --bg-input: rgba(15, 15, 18, 0.85);
+  --bg-overlay: rgba(5, 5, 7, 0.6);
+
+  --hairline: rgba(255, 255, 255, 0.06);
+  --hairline-strong: rgba(255, 255, 255, 0.11);
+  --inner-glint: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+
+  --text-primary: #ededf0;
+  --text-secondary: #8b8b96;
+  --text-muted: #62626d;
+
+  --accent: #f5f5f7;
+  --accent-hover: #ffffff;
+  --accent-soft: rgba(255, 255, 255, 0.10);
+  --accent-border: rgba(255, 255, 255, 0.22);
+  --accent-ring: rgba(255, 255, 255, 0.36);
+  --on-accent: #0f0f11;
+  --accent-ink: var(--on-accent);
+  --mark-bg: rgba(255, 255, 255, 0.22);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.34), 0 0 0 0.5px var(--hairline);
+  --shadow-panel: 0 10px 30px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28), var(--inner-glint);
+  --shadow-pop: 0 18px 46px rgba(0, 0, 0, 0.58), 0 4px 12px rgba(0, 0, 0, 0.34), 0 0 0 0.5px var(--hairline-strong), var(--inner-glint);
+  --blur-chrome: saturate(170%) blur(22px);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --accent: #141416;
+  --accent-hover: #000000;
+  --accent-soft: rgba(0, 0, 0, 0.08);
+  --accent-border: rgba(0, 0, 0, 0.18);
+  --accent-ring: rgba(0, 0, 0, 0.28);
+  --on-accent: #f5f5f7;
+  --accent-ink: var(--on-accent);
+  --bg-app: #f4f4f6;
+  --bg-canvas: #fafafb;
+  --bg-chrome: rgba(244, 244, 246, 0.9);
+  --bg-surface: rgba(255, 255, 255, 0.96);
+  --bg-elevated: rgba(238, 238, 242, 0.92);
+  --bg-card: #ffffff;
+  --bg-hover: rgba(24, 24, 27, 0.045);
+  --bg-active: rgba(24, 24, 27, 0.08);
+  --bg-input: #ffffff;
+  --bg-overlay: rgba(24, 24, 27, 0.24);
+
+  --hairline: rgba(24, 24, 27, 0.07);
+  --hairline-strong: rgba(24, 24, 27, 0.13);
+  --inner-glint: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --text-primary: #18181b;
+  --text-secondary: #5e5e68;
+  --text-muted: #8a8a94;
+
+  --mark-bg: rgba(0, 0, 0, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05), 0 0 0 0.5px var(--hairline);
+  --shadow-panel: 0 8px 26px rgba(24, 24, 27, 0.08), 0 1px 3px rgba(24, 24, 27, 0.05), var(--inner-glint);
+  --shadow-pop: 0 16px 42px rgba(24, 24, 27, 0.15), 0 4px 12px rgba(24, 24, 27, 0.08), 0 0 0 0.5px var(--hairline-strong), var(--inner-glint);
+  --blur-chrome: saturate(170%) blur(22px);
+}
