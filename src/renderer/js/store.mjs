@@ -21,6 +21,7 @@ export function createStore(api, { debounceMs = 450 } = {}) {
   let chatTimer = null;
   let settingsDirty = false;
   let chatDirty = false;
+  let activeFlush = null;
 
   const state = {
     settings: normalizeSettings({}),
@@ -103,32 +104,36 @@ export function createStore(api, { debounceMs = 450 } = {}) {
     settingsDirty = false;
     chatDirty = false;
 
-    try {
-      const tasks = [];
-      for (const id of idsToSave) {
-        const doc = state.docs.find(d => d.id === id);
-        if (doc) tasks.push(api.saveProject(id, doc));
+    const run = (async () => {
+      try {
+        const tasks = [];
+        for (const id of idsToSave) {
+          const doc = state.docs.find(d => d.id === id);
+          if (doc) tasks.push(api.saveProject(id, doc));
+        }
+        if (saveSettingsNow) {
+          syncSettingsTabs();
+          tasks.push(api.saveSettings(state.settings));
+        }
+        if (saveChatNow) {
+          tasks.push(api.saveChat(state.chat));
+        }
+        await Promise.all(tasks);
+        state.saveState = 'saved';
+        state.lastSavedAt = Date.now();
+        emit('save-state');
+        return true;
+      } catch (err) {
+        for (const id of idsToSave) dirtyDocs.add(id);
+        if (saveSettingsNow) settingsDirty = true;
+        if (saveChatNow) chatDirty = true;
+        state.saveState = 'error';
+        emit('save-state');
+        throw err;
       }
-      if (saveSettingsNow) {
-        syncSettingsTabs();
-        tasks.push(api.saveSettings(state.settings));
-      }
-      if (saveChatNow) {
-        tasks.push(api.saveChat(state.chat));
-      }
-      await Promise.all(tasks);
-      state.saveState = 'saved';
-      state.lastSavedAt = Date.now();
-      emit('save-state');
-      return true;
-    } catch (err) {
-      for (const id of idsToSave) dirtyDocs.add(id);
-      if (saveSettingsNow) settingsDirty = true;
-      if (saveChatNow) chatDirty = true;
-      state.saveState = 'error';
-      emit('save-state');
-      throw err;
-    }
+    })();
+    activeFlush = run.finally(() => { if (activeFlush === run) activeFlush = null; });
+    return run;
   }
 
   function getDoc(id) {
@@ -226,6 +231,7 @@ export function createStore(api, { debounceMs = 450 } = {}) {
     }
     syncSettingsTabs();
     scheduleFlush('settings');
+    if (activeFlush) await activeFlush.catch(() => {});
     await api.deleteProject(id);
     emit('docs');
   }

@@ -173,3 +173,20 @@ test('createDocument and createFolder respect English locale defaults', () => {
   assert.equal(isDefaultUntitledName('Ohne Titel'), true);
   assert.equal(isDefaultUntitledName('My Chapter'), false);
 });
+
+test('normalizeDocument preserves explicit empty storyboard, kanban, and mindmap collections', () => {
+  const sb = normalizeDocument({ id: 'sb_empty', type: 'storyboard', data: { nodes: [] } });
+  assert.deepEqual(sb.data.nodes, []);
+  const kb = normalizeDocument({ id: 'kb_empty', type: 'kanban', data: { columns: [] } });
+  assert.deepEqual(kb.data.columns, []);
+  const mm = normalizeDocument({ id: 'mm_empty', type: 'mindmap', data: { nodes: [], edges: [] } });
+  assert.deepEqual(mm.data.nodes, []);
+
+  // Missing arrays still fall back to defaults
+  const sbDefault = normalizeDocument({ id: 'sb_def', type: 'storyboard', data: {} });
+  assert.equal(sbDefault.data.nodes.length, 1);
+  const kbDefault = normalizeDocument({ id: 'kb_def', type: 'kanban', data: {} });
+  assert.equal(kbDefault.data.columns.length, 3);
+  const mmDefault = normalizeDocument({ id: 'mm_def', type: 'mindmap', data: {} });
+  assert.equal(mmDefault.data.nodes.length, 1);
+});

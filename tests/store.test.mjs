@@ -99,3 +99,41 @@ test('store duplicates, restores deleted docs, and reorders/closes tabs', async 
   store.closeTabsToRight(copy.id);
   assert.deepEqual(store.state.openTabIds, [copy.id]);
 });
+
+test('store deleteDoc waits for an in-flight save before deleting', async () => {
+  const savedDocs = new Map();
+  let markStarted;
+  let releaseSave;
+  const saveStarted = new Promise(resolve => { markStarted = resolve; });
+  const api = {
+    async getSettings() { return {}; },
+    async saveSettings() { return true; },
+    async listProjects() { return [...savedDocs.values()]; },
+    async saveProject(id, doc) {
+      markStarted();
+      await new Promise(resolve => { releaseSave = resolve; });
+      savedDocs.set(id, structuredClone(doc));
+      return { ok: true };
+    },
+    async deleteProject(id) {
+      savedDocs.delete(id);
+      return true;
+    },
+    async getChat() { return []; },
+    async saveChat() { return true; },
+    async getKeyStatus() { return {}; }
+  };
+  const store = createStore(api, { debounceMs: 5000 });
+  await store.load();
+  const doc = store.createDoc('text', 'Race');
+  const flushPromise = store.flush();
+  await saveStarted;
+
+  const deletePromise = store.deleteDoc(doc.id);
+  await Promise.resolve();
+  releaseSave();
+  await Promise.all([flushPromise, deletePromise]);
+
+  assert.equal(savedDocs.has(doc.id), false);
+  assert.equal(store.getDoc(doc.id), null);
+});

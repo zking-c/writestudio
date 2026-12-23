@@ -58,12 +58,21 @@ async function createStorage(baseDir, { onLegacyKeys } = {}) {
   const settingsPath = path.join(baseDir, 'settings.json');
   const chatPath = path.join(baseDir, 'chat.json');
   const legacyConfigPath = path.join(baseDir, 'ws-config.json');
+  const legacyMigratedPath = path.join(baseDir, 'legacy-migrated.json');
   const projectsDir = path.join(baseDir, 'projects');
 
   await fs.mkdir(projectsDir, { recursive: true });
 
+  const settingsExisted = await exists(settingsPath);
+  const markerExisted = await exists(legacyMigratedPath);
+  const rawMarker = markerExisted ? await readJsonSafe(legacyMigratedPath, null) : null;
+  const migratedIds = new Set(
+    Array.isArray(rawMarker?.migratedIds) ? rawMarker.migratedIds.filter(isValidId) : []
+  );
+  let markerDirty = !markerExisted;
+
   // Non-destructive one-time migration from legacy v1 files.
-  if (!(await exists(settingsPath)) && (await exists(legacyConfigPath))) {
+  if (!settingsExisted && (await exists(legacyConfigPath))) {
     const legacyCfg = await readJsonSafe(legacyConfigPath, null);
     if (legacyCfg && typeof legacyCfg === 'object') {
       const { settings, extractedKeys } = migrateV1Config(legacyCfg);
@@ -78,14 +87,30 @@ async function createStorage(baseDir, { onLegacyKeys } = {}) {
   for (const file of entries) {
     if (!file.endsWith('.wsproj')) continue;
     const id = file.slice(0, -'.wsproj'.length);
-    if (!isValidId(id)) continue;
+    if (!isValidId(id) || migratedIds.has(id)) continue;
+    // Existing v2 installs without a marker already ran v1 migration; record instead of resurrecting deleted docs.
+    if (!markerExisted && settingsExisted) {
+      migratedIds.add(id);
+      markerDirty = true;
+      continue;
+    }
     const target = resolveProjectPath(projectsDir, id, isValidId);
-    if (await exists(target)) continue;
+    if (await exists(target)) {
+      migratedIds.add(id);
+      markerDirty = true;
+      continue;
+    }
     const legacyDoc = await readJsonSafe(path.join(projectsDir, file), null);
     if (legacyDoc && typeof legacyDoc === 'object') {
       const migrated = migrateV1Document({ ...legacyDoc, id });
       await atomicWriteJson(target, migrated);
+      migratedIds.add(id);
+      markerDirty = true;
     }
+  }
+
+  if (markerDirty) {
+    await atomicWriteJson(legacyMigratedPath, { migratedIds: [...migratedIds] });
   }
 
   async function getSettings() {
@@ -134,6 +159,10 @@ async function createStorage(baseDir, { onLegacyKeys } = {}) {
       await fs.unlink(target);
     } catch (err) {
       if (err && err.code !== 'ENOENT') throw err;
+    }
+    if (!migratedIds.has(id) && (await exists(path.join(projectsDir, `${id}.wsproj`)))) {
+      migratedIds.add(id);
+      await atomicWriteJson(legacyMigratedPath, { migratedIds: [...migratedIds] });
     }
     return true;
   }

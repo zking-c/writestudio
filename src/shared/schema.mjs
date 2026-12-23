@@ -282,10 +282,13 @@ function normalizeTableData(raw) {
 
 function normalizeStoryboardData(raw) {
   let list = [];
+  let hasExplicitNodes = false;
   if (Array.isArray(raw)) {
     list = [...raw].sort((a, b) => (Number(a?.x) || 0) - (Number(b?.x) || 0));
+    hasExplicitNodes = true;
   } else if (Array.isArray(raw?.nodes)) {
     list = raw.nodes;
+    hasExplicitNodes = true;
   }
   const nodes = list.map((n, i) => ({
     id: isValidId(n?.id) ? n.id : genId('sc'),
@@ -300,7 +303,7 @@ function normalizeStoryboardData(raw) {
     bg: sanitizeColor(n?.bg) || '#232830',
     img: sanitizeImageSrc(n?.img)
   }));
-  return { nodes: nodes.length ? nodes : defaultDataForType('storyboard').nodes };
+  return { nodes: hasExplicitNodes ? nodes : defaultDataForType('storyboard').nodes };
 }
 
 function normalizeNotesData(raw) {
@@ -317,7 +320,7 @@ function normalizeNotesData(raw) {
 }
 
 function normalizeKanbanData(raw) {
-  const cols = Array.isArray(raw?.columns) && raw.columns.length > 0
+  const cols = Array.isArray(raw?.columns)
     ? raw.columns
     : defaultDataForType('kanban').columns;
   return {
@@ -348,7 +351,7 @@ function normalizeViewport(raw) {
 }
 
 function normalizeMindmapData(raw, legacyState) {
-  const nodesRaw = Array.isArray(raw?.nodes) && raw.nodes.length > 0
+  const nodesRaw = Array.isArray(raw?.nodes)
     ? raw.nodes
     : defaultDataForType('mindmap').nodes;
   const nodes = nodesRaw.map(n => {

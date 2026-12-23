@@ -1,8 +1,21 @@
 # WriteStudio
 
-A calm, local-first Electron workspace built to make story writing (and organizing plots, notes, scenes, and ideas) easier for myself.
+A calm, local-first desktop app for writing, planning, and organizing ideas in one place — without cloud accounts or clutter.
 
 > **Honest disclaimer:** I'm trying as hard as possible not to let this turn into AI slop, though I can't promise perfection — the entire app is vibecoded. It started as a personal tool because I wanted story writing to feel simpler and less cluttered. Issues, cleanup ideas, and PRs are always welcome.
+
+## What is WriteStudio?
+
+Instead of juggling a word processor, a notes app, a mindmap tool, a Kanban board, and a spreadsheet across five windows, WriteStudio puts them all inside one offline-first Electron workspace. Every document lives as a local file on your computer (with optional self-hosted or cloud backup sync and optional AI assistance using your own API key or a local Ollama server).
+
+## Who is it for?
+
+- **Fiction writers, authors & screenwriters** who want drafts, scene storyboards, character sheets, outlines, version snapshots, and word goals side by side.
+- **Students, researchers & bloggers** organizing essays, structured notes, tables, reading lists, and mindmaps in one distraction-free app.
+- **Solo creators & hobbyists** planning projects with Kanban boards, sticky notes, and a quick sketch whiteboard.
+- **Privacy-minded / offline users** who prefer local files, no sign-up, no subscription, and full control over whether (and which) AI provider they connect.
+
+*Not built for:* real-time team collaboration or print-ready page layout publishing (e.g. magazines or InDesign workflows).
 
 ## Features
 

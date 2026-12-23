@@ -122,3 +122,65 @@ test('storage persists settings and chat history separately', async () => {
     await fs.rm(dir, { recursive: true, force: true });
   }
 });
+
+test('storage does not resurrect deleted migrated .wsproj documents on reopen', async () => {
+  const dir = await makeTempDir();
+  try {
+    const projectsDir = path.join(dir, 'projects');
+    await fs.mkdir(projectsDir, { recursive: true });
+    await fs.writeFile(path.join(projectsDir, 'old1.wsproj'), JSON.stringify({
+      id: 'old1',
+      type: 'text',
+      name: 'Alt',
+      content: '<p>Legacy</p>'
+    }));
+
+    const first = await createStorage(dir);
+    assert.equal((await first.listProjects()).length, 1);
+
+    await first.deleteProject('old1');
+    assert.equal((await first.listProjects()).length, 0);
+
+    // Original .wsproj stays intact for safety
+    const oldExists = await fs.access(path.join(projectsDir, 'old1.wsproj')).then(() => true, () => false);
+    assert.equal(oldExists, true);
+
+    const reopened = await createStorage(dir);
+    assert.deepEqual(await reopened.listProjects(), []);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
+
+test('storage does not resurrect previously deleted .wsproj files when v2 settings already exist', async () => {
+  const dir = await makeTempDir();
+  try {
+    const projectsDir = path.join(dir, 'projects');
+    await fs.mkdir(projectsDir, { recursive: true });
+    await fs.writeFile(path.join(dir, 'settings.json'), JSON.stringify({ schemaVersion: 2, theme: 'dark' }));
+    await fs.writeFile(path.join(projectsDir, 'deleted_old.wsproj'), JSON.stringify({
+      id: 'deleted_old',
+      type: 'text',
+      name: 'Weg',
+      content: '<p>Should stay gone</p>'
+    }));
+
+    const storage = await createStorage(dir);
+    assert.deepEqual(await storage.listProjects(), []);
+
+    // A brand-new .wsproj added later is migrated once and stays gone after deletion
+    await fs.writeFile(path.join(projectsDir, 'later_old.wsproj'), JSON.stringify({
+      id: 'later_old',
+      type: 'text',
+      name: 'Neu',
+      content: '<p>Once</p>'
+    }));
+    const second = await createStorage(dir);
+    assert.deepEqual((await second.listProjects()).map(d => d.id), ['later_old']);
+    await second.deleteProject('later_old');
+    const third = await createStorage(dir);
+    assert.deepEqual(await third.listProjects(), []);
+  } finally {
+    await fs.rm(dir, { recursive: true, force: true });
+  }
+});
