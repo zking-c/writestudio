@@ -516,7 +516,25 @@ export const LOCALES = {
     'data.gdriveToken': 'OAuth Access Token (safeStorage)',
     'data.wdUser': 'Benutzer',
     'data.wdPass': 'App-Passwort (safeStorage)',
-    'data.s3Secret': 'Secret Access Key (safeStorage)'
+    'data.s3Secret': 'Secret Access Key (safeStorage)',
+    'update.title': 'Updates',
+    'update.mode.portable': 'Portable',
+    'update.mode.installer': 'Installer',
+    'update.mode.dev': 'Dev',
+    'update.idle': 'Prüft GitHub Releases auf neue Versionen.',
+    'update.checking': 'Suche nach Updates…',
+    'update.upToDate': 'Du nutzt die aktuelle Version (v{version}).',
+    'update.noReleases': 'Noch keine GitHub Releases veröffentlicht.',
+    'update.available': 'Neue Version verfügbar: v{version}',
+    'update.downloading': 'Lade Update herunter und prüfe Prüfsumme…',
+    'update.launchingInstaller': 'Installer gestartet — WriteStudio wird beendet…',
+    'update.launchingPortable': 'Neue Portable-Version gestartet — altes Fenster wird beendet…',
+    'update.checkBtn': 'Nach Updates suchen',
+    'update.installBtn': 'Herunterladen & installieren',
+    'update.openBtn': 'Release öffnen',
+    'update.releasesBtn': 'GitHub Releases',
+    'update.failed': 'Update-Prüfung fehlgeschlagen.',
+    'update.toastAvailable': 'WriteStudio v{version} ist verfügbar.'
   },
   en: {
     'menu.label': 'Main menu',
@@ -1032,7 +1050,25 @@ export const LOCALES = {
     'data.gdriveToken': 'OAuth Access Token (safeStorage)',
     'data.wdUser': 'Username',
     'data.wdPass': 'App password (safeStorage)',
-    'data.s3Secret': 'Secret Access Key (safeStorage)'
+    'data.s3Secret': 'Secret Access Key (safeStorage)',
+    'update.title': 'Updates',
+    'update.mode.portable': 'Portable',
+    'update.mode.installer': 'Installer',
+    'update.mode.dev': 'Dev',
+    'update.idle': 'Checks GitHub Releases for newer versions.',
+    'update.checking': 'Checking for updates…',
+    'update.upToDate': 'You are on the latest version (v{version}).',
+    'update.noReleases': 'No GitHub Releases published yet.',
+    'update.available': 'New version available: v{version}',
+    'update.downloading': 'Downloading update and verifying checksum…',
+    'update.launchingInstaller': 'Installer started — closing WriteStudio…',
+    'update.launchingPortable': 'New portable version started — closing old window…',
+    'update.checkBtn': 'Check for updates',
+    'update.installBtn': 'Download & install',
+    'update.openBtn': 'Open release',
+    'update.releasesBtn': 'GitHub Releases',
+    'update.failed': 'Update check failed.',
+    'update.toastAvailable': 'WriteStudio v{version} is available.'
   }
 };
 

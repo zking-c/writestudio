@@ -10,6 +10,7 @@ const { createAiProxy } = require('./src/main/ai');
 const { createBackupManager } = require('./src/main/backup');
 const { createSyncManager } = require('./src/main/sync');
 const { createFontsManager } = require('./src/main/fonts');
+const { createUpdater } = require('./src/main/updater');
 const { registerIpcHandlers, TRUSTED_ORIGIN } = require('./src/main/ipc');
 
 const MIME_TYPES = {
@@ -141,6 +142,7 @@ app.whenReady().then(async () => {
   const syncManager = createSyncManager(secrets);
   const fontsManager = createFontsManager(dataDir);
   const aiProxy = createAiProxy(secrets);
+  const updater = createUpdater({ app, shell: require('electron').shell });
 
   protocol.handle('app', async (request) => {
     let url;
@@ -198,6 +200,7 @@ app.whenReady().then(async () => {
     backupManager,
     syncManager,
     fontsManager,
+    updater,
     userData: dataDir,
     setDataDir: async (nextDir) => {
       await fs.mkdir(nextDir, { recursive: true });

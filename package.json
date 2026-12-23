@@ -1,12 +1,12 @@
 {
   "name": "writestudio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Local-first Electron studio for story writing, planning, and notes",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/*.test.*",
-    "check": "node --check main.js && node --check preload.js && node --check src/main/storage.js && node --check src/main/secrets.js && node --check src/main/ai.js && node --check src/main/backup.js && node --check src/main/sync.js && node --check src/main/fonts.js && node --check src/main/export.js && node --check src/main/ipc.js",
+    "check": "node --check main.js && node --check preload.js && node --check src/main/storage.js && node --check src/main/secrets.js && node --check src/main/ai.js && node --check src/main/backup.js && node --check src/main/sync.js && node --check src/main/fonts.js && node --check src/main/export.js && node --check src/main/updater.js && node --check src/main/ipc.js",
     "pack": "electron-builder --dir",
     "dist": "electron-builder"
   },
@@ -19,6 +19,11 @@
     "productName": "WriteStudio",
     "directories": {
       "output": "releases"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "zking-c",
+      "repo": "writestudio"
     },
     "files": [
       "main.js",

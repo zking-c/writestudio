@@ -45,6 +45,88 @@ export function openStructuredSettings({ store, applyAppearance, aiView, onExpor
   ));
   defaultTypeIn.value = s.defaultDocType || 'text';
 
+  // ── Updates card ──
+  const updateBadge = el('span', { class: 'sync-badge', text: 'v—' });
+  const updateStatusEl = el('div', { class: 'field-hint', text: t('update.idle') });
+  const updateNotesEl = el('div', {
+    class: 'field-hint',
+    style: { display: 'none', whiteSpace: 'pre-wrap', maxHeight: '110px', overflowY: 'auto' }
+  });
+  const installUpdateBtn = el('button', {
+    type: 'button',
+    class: 'btn primary sm',
+    text: t('update.installBtn'),
+    style: { display: 'none' }
+  });
+  const checkUpdateBtn = el('button', {
+    type: 'button',
+    class: 'btn sm',
+    text: t('update.checkBtn')
+  });
+  let currentUpdateResult = null;
+
+  void api.getUpdateInfo?.().then(info => {
+    if (!info) return;
+    const modeLbl = t(`update.mode.${info.mode || 'dev'}`);
+    updateBadge.textContent = `v${info.currentVersion} · ${modeLbl}`;
+  }).catch(() => {});
+
+  checkUpdateBtn.addEventListener('click', async () => {
+    checkUpdateBtn.disabled = true;
+    installUpdateBtn.style.display = 'none';
+    updateNotesEl.style.display = 'none';
+    updateStatusEl.textContent = t('update.checking');
+    try {
+      const res = await api.checkForUpdates?.();
+      currentUpdateResult = res;
+      if (!res?.ok) throw new Error(t('update.failed'));
+      updateBadge.textContent = `v${res.currentVersion} · ${t(`update.mode.${res.mode || 'dev'}`)}`;
+      if (res.noReleases) {
+        updateStatusEl.textContent = t('update.noReleases');
+      } else if (!res.hasUpdate) {
+        updateStatusEl.textContent = t('update.upToDate', { version: res.currentVersion });
+      } else {
+        updateStatusEl.textContent = t('update.available', { version: res.latestVersion });
+        if (res.notes) {
+          updateNotesEl.textContent = res.notes;
+          updateNotesEl.style.display = 'block';
+        }
+        installUpdateBtn.textContent = (res.mode !== 'dev' && res.asset) ? t('update.installBtn') : t('update.openBtn');
+        installUpdateBtn.style.display = 'inline-flex';
+      }
+    } catch (err) {
+      updateStatusEl.textContent = err?.message || t('update.failed');
+    } finally {
+      checkUpdateBtn.disabled = false;
+    }
+  });
+
+  installUpdateBtn.addEventListener('click', async () => {
+    if (!currentUpdateResult?.hasUpdate) return;
+    installUpdateBtn.disabled = true;
+    checkUpdateBtn.disabled = true;
+    updateStatusEl.textContent = t('update.downloading');
+    try {
+      await store.flush();
+      const res = await api.installUpdate?.();
+      if (res?.action === 'launched-installer') {
+        updateStatusEl.textContent = t('update.launchingInstaller');
+      } else if (res?.action === 'launched-portable') {
+        updateStatusEl.textContent = t('update.launchingPortable');
+      } else if (res?.action === 'opened-browser') {
+        updateStatusEl.textContent = t('update.available', { version: currentUpdateResult.latestVersion });
+      } else {
+        throw new Error(t('update.failed'));
+      }
+    } catch (err) {
+      updateStatusEl.textContent = err?.message || t('update.failed');
+      notify(err?.message || t('update.failed'), 'error');
+    } finally {
+      installUpdateBtn.disabled = false;
+      checkUpdateBtn.disabled = false;
+    }
+  });
+
   // ── Appearance ──
   const themeIn = el('select', { class: 'input' }, [
     el('option', { value: 'dark', text: t('settings.theme.dark') }),
@@ -481,6 +563,19 @@ export function openStructuredSettings({ store, applyAppearance, aiView, onExpor
       el('div', { class: 'field-grid' }, [
         el('label', { class: 'field' }, [el('span', { class: 'field-label', text: t('settings.autosave') }), autoSaveIn]),
         el('label', { class: 'field' }, [el('span', { class: 'field-label', text: t('settings.defaultType') }), defaultTypeIn])
+      ]),
+      el('section', { class: 'data-card' }, [
+        el('div', { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' } }, [
+          el('span', { class: 'data-card-head', text: t('update.title') }),
+          updateBadge
+        ]),
+        updateStatusEl,
+        updateNotesEl,
+        el('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } }, [
+          checkUpdateBtn,
+          installUpdateBtn,
+          el('button', { type: 'button', class: 'btn sm', text: t('update.releasesBtn'), onClick: () => api.openReleasesPage?.() })
+        ])
       ])
     ]),
     appearance: el('div', { class: 'settings-pane' }, [

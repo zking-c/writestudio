@@ -47,5 +47,10 @@ contextBridge.exposeInMainWorld('wsAPI', {
   importFont: () => ipcRenderer.invoke('fonts:import'),
   deleteFont: (filename) => ipcRenderer.invoke('fonts:delete', filename),
   setWindowTheme: (theme) => ipcRenderer.invoke('window:set-theme', theme),
-  onGlobalFocusKey: (cb) => onChannel('focus:key', cb)
+  onGlobalFocusKey: (cb) => onChannel('focus:key', cb),
+
+  getUpdateInfo: () => ipcRenderer.invoke('update:info'),
+  checkForUpdates: () => ipcRenderer.invoke('update:check'),
+  installUpdate: () => ipcRenderer.invoke('update:install'),
+  openReleasesPage: () => ipcRenderer.invoke('update:open-releases')
 });

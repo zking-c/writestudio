@@ -33,6 +33,7 @@ Instead of juggling a word processor, a notes app, a mindmap tool, a Kanban boar
 - **AI Assistant / Document Agent:** Free-tier-friendly model catalog (Google AI Studio Gemini 3.x Flash/Lite, OpenRouter `:free`, Groq, z.ai Flash, local Ollama, plus OpenAI/Claude/DeepSeek), live model fetching, custom model ID field, and validated/sanitized document actions (`ws-action`) with undo snapshots and timeouts.
 - **Import & Export:** TXT, Markdown, HTML (sanitized), CSV/TSV (UTF-8 BOM + formula-injection escaping), PDF (offscreen sandboxed `BrowserWindow` with embedded custom fonts), Word (`.doc`), PNG, and JSON backups.
 - **Storage, Backups & Sync:** Local atomic saves, configurable data folder, scheduled local auto-backups (daily/weekly with rotation), legacy v1 migration/archiving, and optional sync providers (Google Drive, WebDAV/Nextcloud, S3-compatible with AWS SigV4).
+- **In-App Updates:** Built-in GitHub Releases updater (Settings → General) supporting both the NSIS installer and the portable `.exe`, with HTTPS host allowlisting, PE header check, and SHA-256 verification.
 - **Photopea Panel:** Lazy-loaded external Photopea iframe with clean focus-mode handling.
 
 ## Requirements

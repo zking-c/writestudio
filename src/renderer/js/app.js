@@ -1132,4 +1132,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderTabs();
   renderActivePanel();
   aiView.renderSidebar();
+
+  // Silent background update check for packaged builds (never blocks startup or fails loudly offline).
+  setTimeout(async () => {
+    try {
+      const info = await api.getUpdateInfo?.();
+      if (!info || info.mode === 'dev') return;
+      const res = await api.checkForUpdates?.();
+      if (res?.ok && res.hasUpdate) {
+        notify(t('update.toastAvailable', { version: res.latestVersion }), 'info', {
+          durationMs: 8000,
+          actionLabel: t('update.openBtn'),
+          onAction: () => openSettingsModal()
+        });
+      }
+    } catch {
+      // Offline or rate-limited; ignore quietly.
+    }
+  }, 3000);
 });

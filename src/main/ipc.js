@@ -13,7 +13,7 @@ function assertTrustedSender(event) {
   }
 }
 
-function registerIpcHandlers({ storage, secrets, aiProxy, backupManager, syncManager, fontsManager, userData, setDataDir }) {
+function registerIpcHandlers({ storage, secrets, aiProxy, backupManager, syncManager, fontsManager, updater, userData, setDataDir }) {
   const handle = (channel, fn) => {
     ipcMain.removeHandler(channel);
     ipcMain.handle(channel, async (event, ...args) => {
@@ -138,6 +138,11 @@ function registerIpcHandlers({ storage, secrets, aiProxy, backupManager, syncMan
     return { canceled: false, font };
   });
   handle('fonts:delete', (_, filename) => fontsManager.removeFontFile(filename));
+
+  handle('update:info', () => updater.getInfo());
+  handle('update:check', () => updater.checkForUpdates());
+  handle('update:install', () => updater.downloadAndInstall());
+  handle('update:open-releases', () => updater.openReleasesPage());
 }
 
 module.exports = { registerIpcHandlers, TRUSTED_ORIGIN };
